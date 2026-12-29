@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>جولة السلامة ٣٦٠ — تفتيش مخاطر في بيئة عمل</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d1117%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22none%22 stroke=%22%2338bdf8%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <canvas id="gl"></canvas>
+
+  <div id="markers" aria-live="polite"></div>
+
+  <header id="hud" class="hidden">
+    <div class="hud-box">
+      <span class="hud-label">المخاطر المكتشفة</span>
+      <span class="hud-value"><b id="found">0</b> من <span id="total">6</span></span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">النقاط</span>
+      <span class="hud-value" id="score">0</span>
+    </div>
+    <div class="hud-box hud-timer">
+      <span class="hud-label">الوقت</span>
+      <span class="hud-value" id="timer">00:00</span>
+    </div>
+    <button id="btn-end" class="hud-btn" type="button">إنهاء الجولة</button>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <section id="card" class="card hidden" role="dialog" aria-modal="true">
+    <div class="card-body">
+      <div class="card-badge" id="card-badge">خطر</div>
+      <h2 id="card-title">—</h2>
+      <p id="card-text">—</p>
+      <button id="card-close" class="btn primary" type="button">متابعة التفتيش</button>
+    </div>
+  </section>
+
+  <section id="intro" class="overlay">
+    <div class="panel">
+      <p class="kicker">مشروع بورتفوليو — تعلّم تفاعلي</p>
+      <h1>جولة السلامة ٣٦٠</h1>
+      <p class="lead">أنت الآن داخل ورشة عمل. حرّك النظر حولك بجرّ إصبعك على الشاشة، وابحث عن ستة مخاطر سلامة مزروعة في المكان. اضغط على الخطر عند رؤيته لتسجيله.</p>
+      <ul class="howto">
+        <li><b>اسحب</b> بإصبعك أو بالفأرة لتدوير الكاميرا.</li>
+        <li><b>اضغط</b> على الدائرة فوق الخطر لتسجيله وقراءة تفسيره.</li>
+        <li>على الهاتف يمكنك تشغيل <b>حركة الجهاز</b> لتدوير النظر بإمالة الهاتف.</li>
+        <li>على نظارة أو Cardboard اضغط <b>دخول الواقع الافتراضي</b> إن كان المتصفح يدعمه.</li>
+      </ul>
+      <div class="row">
+        <button id="btn-start" class="btn primary" type="button">ابدأ التفتيش</button>
+        <button id="btn-vr-intro" class="btn ghost hidden" type="button">دخول الواقع الافتراضي</button>
+      </div>
+      <p class="note" id="support-note"></p>
+    </div>
+  </section>
+
+  <section id="result" class="overlay hidden">
+    <div class="panel">
+      <h2 id="result-title">انتهت الجولة</h2>
+      <p class="scoreline"><span id="result-score">0</span> من <span id="result-total">6</span> مخاطر</p>
+      <div class="result-cols">
+        <div>
+          <h3 class="ok">مخاطر اكتشفتها</h3>
+          <ul id="list-found" class="list ok"></ul>
+        </div>
+        <div>
+          <h3 class="miss">مخاطر فاتتك</h3>
+          <ul id="list-missed" class="list miss"></ul>
+        </div>
+      </div>
+      <p class="note" id="result-note"></p>
+      <button id="btn-again" class="btn primary" type="button">جولة جديدة</button>
+    </div>
+  </section>
+
+  <nav id="controls" class="hidden">
+    <button id="btn-vr" class="ctl hidden" type="button">دخول الواقع الافتراضي</button>
+    <button id="btn-orient" class="ctl" type="button">حركة الجهاز</button>
+    <button id="btn-reset" class="ctl" type="button">إعادة النظر للأمام</button>
+  </nav>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
